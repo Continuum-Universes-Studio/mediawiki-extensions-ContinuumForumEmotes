@@ -1,0 +1,14 @@
+{
+    "@metadata": {
+        "authors": [
+            "Christian Daniel Jensen"
+        ]
+    },
+    "forumemotes": "Forum Emotes",
+    "forumemotes-desc": "Manage forum-style emoticon replacements",
+    "forumemotes-form-token": "Emoticon token (e.g., :-), :lol:)",
+    "forumemotes-form-target": "Target (File:… or absolute/relative URL)",
+    "forumemotes-form-help": "Use a File: title for uploads in the wiki, or paste a URL to an image/SVG.",
+    "forumemotes-form-submit": "Add / Update",
+    "specialpages-group-poweredbycontinuum": "Powered By Continuum"
+}

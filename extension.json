@@ -1,0 +1,78 @@
+{
+    "name": "ForumEmotes",
+    "type": "other",
+    "author": "Jensen Saga Studio, Christian Daniel Jensen",
+    "license-name": "GPL-3.0-or-later",
+    "AutoloadClasses": {
+        "ContinuumUniverses\\ForumEmotes\\Hooks": "includes/Hooks.php",
+        "ContinuumUniverses\\ForumEmotes\\ContinuumEmoteStore": "includes/EmoteStore.php",
+        "ContinuumUniverses\\ForumEmotes\\SpecialForumEmotes": "includes/SpecialForumEmotes.php"
+    },
+    "AutoloadNamespaces": {
+        "ContinuumUniverses\\ForumEmotes\\": "src/"
+	},
+	"Hooks": {
+		"ParserFirstCallInit": "ContinuumUniverses\\ForumEmotes\\Hooks::onParserFirstCallInit",
+		"OutputPageBeforeHTML": "ContinuumUniverses\\ForumEmotes\\Hooks::onOutputPageBeforeHTML",
+		"SkinTemplateOutputPageBeforeExec": [
+			"ContinuumUniverses\\ForumEmotes\\Hooks::onSkinTemplateOutputPageBeforeExec"
+		],
+        "OutputPageBeforeHTML": "ContinuumUniverses\\ForumEmotes\\Hooks::onOutputPageBeforeHTML",
+        "SkinSubPageSubtitle": "ContinuumUniverses\\ForumEmotes\\Hooks::onSkinSubPageSubtitle",
+        "ResourceLoaderGetConfigVars": "ContinuumUniverses\\ForumEmotes\\Hooks::onResourceLoaderGetConfigVars"
+    },
+    "ResourceModules": {
+        "ext.forumemotes.dom": {
+            "scripts": [
+                "extensions/ForumEmotes/modules/dom-rewrite.js"
+            ],
+            "targets": [
+                "desktop",
+                "mobile"
+            ]
+        },
+        "ext.forumemotes.ve": {
+            "scripts": [
+                "resources/ve/ve.emote.dm.js",
+                "resources/ve/ve.emote.ce.js",
+                "resources/ve/ve.emote.ui.EmoteDialog.js",
+                "resources/ve/ve.emote.init.js"
+            ],
+            "dependencies": [
+                "ext.visualEditor.desktopArticleTarget.init",
+                "ext.visualEditor.core",
+                "ext.forumemotes.core"
+            ],
+            "targets": [
+                "desktop",
+                "mobile"
+            ]
+        }
+    },
+    "SpecialPages": {
+        "ForumEmotes": "ContinuumUniverses\\ForumEmotes\\SpecialForumEmotes"
+    },
+    "MessagesDirs": {
+        "ForumEmotes": [
+            "i18n"
+        ]
+    },
+    "Rights": [
+        "forumemotes-manage"
+    ],
+    "GroupPermissions": {
+        "sysop": {
+            "forumemotes-manage": true
+        }
+    },
+    "Tags": [
+        "emote"
+    ],
+    "ParsoidModules": [
+        {
+            "name": "forumemotes",
+            "class": "ContinuumUniverses\\ForumEmotes\\Parsoid\\EmoteModule"
+        }
+    ],
+    "manifest_version": 2
+}

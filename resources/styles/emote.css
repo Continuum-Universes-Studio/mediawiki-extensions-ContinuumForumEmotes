@@ -1,0 +1,9 @@
+.fe-emote {
+    display: inline-block;
+    vertical-align: text-bottom;
+}
+
+.fe-emote-img {
+    height: 1.25em;
+    width: auto;
+}
